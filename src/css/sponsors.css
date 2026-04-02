@@ -505,8 +505,13 @@
   max-width: 140px;
   width: auto;
   object-fit: contain;
+  filter: grayscale(100%) brightness(1.8) opacity(0.6);
   transition: filter 0.3s ease;
   display: block;
+}
+
+.marquee-item:hover img {
+  filter: grayscale(20%) brightness(1.1) opacity(1);
 }
 
 .marquee-item.img-error img {
@@ -786,56 +791,94 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Stagger tier cards via JS-assigned --i */
+.tier-card { animation-delay: calc(var(--i, 0) * 80ms); }
+
+/* ══ SCROLL REVEAL ════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity  0.7s cubic-bezier(0.16,1,0.3,1),
+    transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
 /* ══ RESPONSIVE ═══════════════════════════════════════ */
-@media (max-width: 1200px) {
+
+/* 1280px — 4 tiers per row, diamond full */
+@media (max-width: 1280px) {
   .tiers-grid {
     grid-template-columns: repeat(3, 1fr);
   }
   .tiers-grid .tier-diamond {
     grid-column: 1 / -1;
-    max-width: 400px;
+    max-width: 440px;
     margin: 0 auto;
-  }
-  .contact-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 900px) {
+/* 1024px — 2 cols tiers, 2 cols contact */
+@media (max-width: 1024px) {
   .tiers-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .tiers-grid .tier-gold.tier-featured {
+    grid-column: span 2;
   }
   .tiers-grid .tier-diamond {
     grid-column: 1 / -1;
     max-width: 100%;
   }
-  .prev-sponsors-grid {
+  .contact-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .contact-card.contact-bank {
+    grid-column: 1 / -1;
+  }
+  .bank-details {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* 768px — single col tiers, stack download */
+@media (max-width: 768px) {
+  .tiers-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tiers-grid .tier-gold.tier-featured {
+    grid-column: span 1;
+  }
+  .tier-card {
+    padding: 24px 20px 20px;
   }
   .download-card {
     grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 32px 24px;
   }
   .download-visual { display: none; }
-  .impact-strip {
-    flex-wrap: wrap;
-  }
-  .impact-divider { display: none; }
-  .impact-item { flex: 0 0 50%; }
-}
-
-@media (max-width: 640px) {
-  .tiers-grid {
-    grid-template-columns: 1fr;
-  }
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
-  .prev-sponsors-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .section-header {
-    margin-bottom: 40px;
-  }
+  .section-header { margin-bottom: 40px; }
+  .spons-tiers,
+  .spons-previous,
+  .spons-download,
+  .spons-contact { padding: 64px 0; }
+}
+
+/* 480px — impact strip 2×2 */
+@media (max-width: 480px) {
+  .impact-strip { flex-wrap: wrap; }
+  .impact-divider { display: none; }
+  .impact-item { flex: 0 0 50%; }
+  .tier-perks li { font-size: 13px; }
+  .amount-value { font-size: 22px; }
+  .marquee-item { padding: 0 32px; }
 }
 
 /* ══ CONTACT GRID WIDE (2×3) ═════════════════════════ */

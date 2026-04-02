@@ -42,28 +42,32 @@ const section = document.getElementById("heroVideoSection");
 const video = document.getElementById("heroVideo");
 const soundBtn = document.getElementById("soundToggle");
 
-// Scroll-based play/pause
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      video.play().catch(() => {});
-      section.classList.add("active");
-    } else {
-      video.pause();
-      section.classList.remove("active");
-    }
+// Scroll-based play/pause (SAFE)
+if (section && video) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        video.play().catch(() => {});
+        section.classList.add("active");
+      } else {
+        video.pause();
+        section.classList.remove("active");
+      }
+    });
+  }, {
+    threshold: 0.6
   });
-}, {
-  threshold: 0.6
-});
 
-observer.observe(section);
+  observer.observe(section);
+}
 
 // Enable sound on user click
-soundBtn.addEventListener("click", () => {
-  video.muted = false;
-  soundBtn.style.display = "none";
-});
+if (soundBtn && video) {
+  soundBtn.addEventListener("click", () => {
+    video.muted = false;
+    soundBtn.style.display = "none";
+  });
+}
 
 // ════════════════════════════════════════
 // NAVBAR — scroll state + hamburger

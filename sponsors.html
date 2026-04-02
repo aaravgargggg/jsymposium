@@ -583,5 +583,21 @@
   <script type="module" src="src/js/cursor.js"></script>
   <script type="module" src="src/js/main.js"></script>
 
+  <script>
+    // Scroll reveal
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target) } })
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' })
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el))
+ 
+    // Stagger tier cards
+    document.querySelectorAll('.tier-card').forEach((card, i) => card.style.setProperty('--i', i))
+ 
+    // Marquee logo error fallback
+    document.querySelectorAll('.marquee-item img').forEach(img => {
+      img.addEventListener('error', () => img.parentNode.classList.add('img-error'))
+    })
+  </script>
+ 
 </body>
 </html>
