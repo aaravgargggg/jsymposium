@@ -350,6 +350,15 @@
 /* ════════════════════════════════════
    SECTION DIVIDER
 ════════════════════════════════════ */
+
+.team-divider-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: clamp(48px,6vw,80px) var(--container-padding);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
 .team-divider-row {
   display: flex;
   align-items: center;
