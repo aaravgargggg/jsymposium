@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel | Jaipuria Symposium 2026</title>
-  <meta name="description" content="Administrative panel for managing Jaipuria Symposium 2026 operations, registrations, and internal processes. Restricted access only.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,25 +48,6 @@
   ]
 }
 </script>
-
-  <!-- Android / Chrome -->
-  <link rel="icon" type="image/png" sizes="192x192" href="https://www.jaipuriasymposium.org/assets/images/android-chrome-192x192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="https://www.jaipuriasymposium.org/assets/images/android-chrome-512x512.png">
-  
-  <!-- Favicon -->
-  <link rel="icon" href="https://www.jaipuriasymposium.org/favicon.ico">
-
-  <!-- Apple -->
-  <link rel="apple-touch-icon" sizes="180x180" href="https://www.jaipuriasymposium.org/assets/images/apple-touch-icon.png">
-
-
-  <!-- Web App Manifest -->
-  <link rel="manifest" href="https://www.jaipuriasymposium.org/site.webmanifest">
-
-  <!-- Theme -->
-  <meta name="theme-color" content="#0b0b0b">
-
-  <style>#navbar .hide-on-home { display: none; } #mobile-menu .hide-on-home { display: none; }</style>
 </head>
 <body>
 
@@ -79,7 +59,7 @@
     <div class="admin-nav-left">
       <a href="/" class="nav-logo" aria-label="Jaipuria Symposium 2026 — Home">
     <img src="src/assets/images/logo.png" alt="Jaipuria Symposium 2026" class="nav-logo-img" />
-    </a>
+  </a>
       <span class="admin-nav-pill">Admin Panel</span>
     </div>
     <div class="admin-nav-right">
@@ -142,7 +122,7 @@
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
-            <div class="stat-val" id="stat-participants">—</div>
+            <div class="stat-val" id="stat-delegates">—</div>
             <div class="stat-key">Participants</div>
           </div>
         </div>
@@ -341,55 +321,7 @@
       <!-- Toast inside modal -->
       <div class="modal-toast" id="modal-toast" style="display:none;"></div>
 
-      <!-- Code Send Section -->
-      <div class="modal-code-section">
-        <div class="modal-code-label">School Code</div>
-
-        <!-- Already sent state -->
-        <div id="modal-code-sent" style="display:none;">
-          <div class="modal-code-sent-row">
-            <span class="modal-code-value mono" id="modal-code-display">—</span>
-            <span class="modal-code-sent-tag">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              Sent
-            </span>
-          </div>
-          <p class="modal-code-hint" id="modal-code-sent-at">—</p>
-        </div>
-
-        <!-- Input to send/update code -->
-        <div class="modal-code-input-row" id="modal-code-input-row">
-          <div class="admin-input-wrap">
-            <input
-              class="admin-code-input mono"
-              type="text"
-              id="code-input"
-              placeholder="e.g. JS0042"
-              maxlength="10"
-              autocomplete="off"
-            />
-            <button class="code-autofill-btn" id="code-autofill-btn" title="Auto-generate next code">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M23 4v6h-6"/>
-                <path d="M1 20v-6h6"/>
-                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-              </svg>
-            </button>
-          </div>
-          <button class="btn btn-primary modal-send-btn" id="modal-send-btn">
-            <span id="modal-send-label">Update &amp; Send</span>
-            <svg id="modal-send-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 2L11 13"/>
-              <path d="M22 2L15 22 11 13 2 9l20-7z"/>
-            </svg>
-            <span id="modal-send-spinner" class="spinner" style="display:none;"></span>
-          </button>
-        </div>
-
-        <div class="form-error" id="err-code-input" style="margin-top:6px;"></div>
-      </div>
+      <!-- Team codes are handled per-team in the teams section below -->
 
       <!-- Info Grid -->
       <div class="modal-info-grid">
