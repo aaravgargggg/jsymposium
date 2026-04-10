@@ -480,6 +480,8 @@
   display: flex;
   align-items: center;
   gap: 24px;
+  margin-top: 0px;
+  margin-left: 5vw;
   margin: 0 0 clamp(40px, 5vw, 64px);
 }
 

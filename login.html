@@ -16,17 +16,14 @@
   <link rel="stylesheet" href="src/css/components.css" />
   <link rel="stylesheet" href="src/css/auth.css" />
 
+    <link rel="canonical" href="https://www.jaipuriasymposium.com/login" />
+
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     window.scrollTo(0, 0)
     document.fonts.ready.then(() => document.body.classList.add('fonts-ready'))
   </script>
 
-   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-    window.scrollTo(0, 0)
-    document.fonts.ready.then(() => document.body.classList.add('fonts-ready'))
-  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +73,14 @@
   <style>#navbar .hide-on-home { display: none; } #mobile-menu .hide-on-home { display: none; }</style>
 </head>
 <body>
+
+  <div id="page-loader" class="active">
+    <div class="loader-inner">
+      <img src="src/assets/images/logo.png" class="loader-logo" />
+      <div class="loader-ring"></div>
+    </div>
+  </div>
+
 
   <div id="cur-dot"  aria-hidden="true"></div>
   <div id="cur-ring" aria-hidden="true"></div>
@@ -209,8 +214,8 @@
     </div>
   </main>
 
-  <script type="module" src="src/js/cursor.js"></script>
-  <script type="module" src="src/js/login.js"></script>
+  <script type="module" src="src/js/cursor.js" defer></script>
+  <script type="module" src="src/js/login.js" ></script>
 
   <!-- ══ FOOTER ═══════════════════════════════════════════════ -->
   <footer id="footer" role="contentinfo">
@@ -221,7 +226,7 @@
     <img src="src/assets/images/logo.png" alt="Jaipuria Symposium 2026" class="nav-logo-img" />
   </a>
   <p>An inter-school debate symposium hosted by Seth M. R. Jaipuria School, Lucknow. Second edition — August 7–8, 2026.</p>
-  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">&ldquo;Reason. Reform. Rise.&rdquo;</p>
+  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">Reason. Reform. Rise</p>
   <div class="footer-socials" style="margin-top:20px;">
     <a href="https://www.instagram.com/jaipuriamunanddebate/" aria-label="Instagram">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -277,8 +282,8 @@
       img.addEventListener('error', () => img.parentNode.classList.add('img-error'))
     })
   </script>
-  <script type="module" src="src/js/cursor.js"></script>
-  <script type="module" src="src/js/main.js"></script>
+  <script type="module" src="src/js/cursor.js" defer></script>
+  <script type="module" src="src/js/main.js" defer></script>
 
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Register your school for Jaipuria Symposium 2026. Secure your place in one of India's leading inter-school debate conferences. Limited seats available for Classes 9–12.">
-  <title>Register — Jaipuria Symposium 2026</title>
+  <title>Register | Jaipuria Symposium 2026</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="src/css/animations.css" />
   <link rel="stylesheet" href="src/css/components.css" />
   <link rel="stylesheet" href="src/css/register.css" />
+
+    <link rel="canonical" href="https://www.jaipuriasymposium.com/register" />
 
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
@@ -70,6 +72,14 @@
   <style>#navbar .hide-on-home { display: none; } #mobile-menu .hide-on-home { display: none; }</style>
 </head>
 <body>
+
+  <div id="page-loader" class="active">
+    <div class="loader-inner">
+      <img src="src/assets/images/logo.png" class="loader-logo" />
+      <div class="loader-ring"></div>
+    </div>
+  </div>
+
   <div id="cur-dot"  aria-hidden="true"></div>
   <div id="cur-ring" aria-hidden="true"></div>
   <div class="page-transition-overlay" aria-hidden="true"></div>
@@ -299,7 +309,7 @@
               </div>
               <div class="sidebar-row">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <div><div class="sidebar-row-title">Registration Deadline</div><div class="sidebar-row-value mono" style="color:var(--chamber-gold);">31 July 2026</div></div>
+                <div><div class="sidebar-row-title">Registration Deadline</div><div class="sidebar-row-value mono" style="color:var(--chamber-gold);">9 May 2026</div></div>
               </div>
               <div class="sidebar-row">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -360,7 +370,7 @@
     <img src="src/assets/images/logo.png" alt="Jaipuria Symposium 2026" class="nav-logo-img" />
   </a>
   <p>An inter-school debate symposium hosted by Seth M. R. Jaipuria School, Lucknow. Second edition — August 7–8, 2026.</p>
-  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">&ldquo;Reason. Reform. Rise.&rdquo;</p>
+  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">Reason. Reform. Rise.</p>
   <div class="footer-socials" style="margin-top:20px;">
     <a href="https://www.instagram.com/jaipuriamunanddebate/" aria-label="Instagram">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -421,9 +431,9 @@
       img.addEventListener('error', () => img.parentNode.classList.add('img-error'))
     })
   </script>
-  <script type="module" src="src/js/cursor.js"></script>
-  <script type="module" src="src/js/main.js"></script>
-  <script type="module" src="src/js/register.js"></script>
+  <script type="module" src="src/js/cursor.js" defer></script>
+  <script type="module" src="src/js/main.js" defer></script>
+  <script type="module" src="src/js/register.js" defer></script>
 
 </body>
 </html>

@@ -4,9 +4,225 @@
    Jaipuria Symposium 2026
 ════════════════════════════════════════ */
 
+/* ================= SCROLL LOCK ================= */
+body {
+  overflow: hidden;
+}
+
+body.loaded {
+  overflow: auto;
+}
+
+/* ================= LOADER ================= */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--deep-void);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity   1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* EXIT */
+#page-loader.hidden {
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+}
+
+#page-loader.hidden .loader-logo {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.8s ease;
+}
+
+/* ================= LOADER CONTENT ================= */
+.loader-inner {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-logo {
+  width: 150px;
+  z-index: 2;
+}
+
+.loader-ring {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top: 3px solid var(--chamber-gold);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ════════════════════════════════════════
+   SCROLL REVEAL
+   ─────────────────────────────────────
+   .reveal        → hidden by default (all pages)
+   .reveal.in     → visible, added by IntersectionObserver
+                    in main.js AFTER the loader hides.
+
+   IMPORTANT: There is deliberately NO rule like
+   "body.loaded .reveal { opacity:1 }" here.
+   That pattern would immediately show all elements
+   the moment the loader finishes, bypassing the
+   scroll-based observer entirely.
+════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity   0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger delay helpers */
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+.d4 { transition-delay: 0.32s; }
+.d5 { transition-delay: 0.40s; }
+
 /* ════════════════════════════════════════
    NAVBAR — Canonical
 ════════════════════════════════════════ */
+
+.brochure-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.brochure-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.brochure-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin: 12px 0 16px;
+}
+
+.brochure-desc {
+  max-width: 480px;
+  color: var(--silver-mist);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.brochure-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.brochure-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255,255,255,0.4),
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s;
+}
+
+.brochure-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.brochure-visual {
+  position: relative;
+  height: 320px;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.01)
+  );
+  border: 1px solid rgba(201,168,76,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.brochure-mock {
+  width: 480px;
+  height: 270px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0b0f1e, #12172b);
+  border: 1px solid rgba(201,168,76,0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.brochure-mock h4 { color: var(--chamber-gold); font-size: 16px; }
+.brochure-mock span { font-size: 12px; color: var(--silver-mist); }
+
+@media (max-width: 900px) {
+  .brochure-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .brochure-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .brochure-desc {
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+
+  .brochure-visual {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .brochure-mock {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+/* ── Navbar base ───────────────────────────────────── */
 #navbar {
   position: fixed;
   top: 0;
@@ -33,9 +249,6 @@
 
 /* ── Scrolled / floating pill state ─────────────────── */
 #navbar.scrolled {
-  .nav-logo-img {
-    height: 80px;
-  }
   top: 14px;
   left: 5%;
   right: 5%;
@@ -52,6 +265,10 @@
     0 0 0 1px rgba(201,168,76,0.06) inset;
 }
 
+#navbar.scrolled .nav-logo-img {
+  height: 80px;
+}
+
 /* ── Logo ──────────────────────────────────────────── */
 #navbar .nav-logo {
   flex-shrink: 0;
@@ -59,21 +276,16 @@
   align-items: center;
 }
 
-#footer .nav-logo-img
-{
-  height:150px
+#footer .nav-logo-img {
+  height: 150px;
 }
+
 .nav-logo-img {
   height: 120px;
   width: auto;
   max-width: 180px;
   display: block;
   object-fit: contain;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  flex-shrink: 0;
 }
 
 #navbar .nav-logo-circle {
@@ -149,8 +361,12 @@ body.fonts-ready #navbar .nav-logo-secondary { opacity: 1; }
   text-decoration: none;
   border-radius: 30px;
   border: 1px solid transparent;
-  transition: color 0.25s, background 0.25s, border-color 0.25s,
-              box-shadow 0.25s, text-shadow 0.25s;
+  transition:
+    color        0.25s,
+    background   0.25s,
+    border-color 0.25s,
+    box-shadow   0.25s,
+    text-shadow  0.25s;
   white-space: nowrap;
 }
 
@@ -160,20 +376,14 @@ body.fonts-ready #navbar .nav-logo-secondary { opacity: 1; }
 }
 
 /* ── Active page — glassglow pill ──────────────────── */
-/*
-   Gold glow used on most pages (highest contrast on deep void bg).
-   The light radiates FROM BELOW the text — box-shadow upward bloom
-   + inset top glint + text-shadow creates the glassglow lens effect.
-*/
 #navbar .nav-links li a.nav-active {
   color: var(--chamber-gold);
   background: rgba(201,168,76,0.08);
   border-color: rgba(201,168,76,0.25);
-  /* The glassglow effect — light source from below */
   box-shadow:
-    0 -6px 20px rgba(201,168,76,0.28),   /* bloom upward */
-    0  4px 12px rgba(201,168,76,0.12),   /* soft downward haze */
-    0  1px  0 rgba(201,168,76,0.18) inset; /* top-edge glint */
+    0 -6px 20px rgba(201,168,76,0.28),
+    0  4px 12px rgba(201,168,76,0.12),
+    0  1px  0 rgba(201,168,76,0.18) inset;
   text-shadow:
     0 0 10px rgba(201,168,76,0.55),
     0 0 22px rgba(201,168,76,0.25);
@@ -243,8 +453,9 @@ body.fonts-ready #navbar .nav-logo-secondary { opacity: 1; }
   height: 1.5px;
   background: var(--ivory-white);
   border-radius: 2px;
-  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1),
-              opacity   0.35s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.16,1,0.3,1),
+    opacity   0.35s ease;
   transform-origin: center;
 }
 
@@ -265,7 +476,8 @@ body.fonts-ready #navbar .nav-logo-secondary { opacity: 1; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-top: calc(130px + 20px);
   opacity: 0;
   pointer-events: none;
   transform: translateY(-8px);
@@ -388,8 +600,9 @@ body.fonts-ready #navbar .nav-logo-secondary { opacity: 1; }
   font-family: var(--font-ui);
   font-size: var(--text-small);
   color: var(--silver-mist);
-  transition: color var(--duration-fast) ease,
-              padding-left var(--duration-fast) ease;
+  transition:
+    color        var(--duration-fast) ease,
+    padding-left var(--duration-fast) ease;
 }
 
 .footer-col ul a:hover {
@@ -440,7 +653,7 @@ body.fonts-ready #navbar .nav-logo-secondary { opacity: 1; }
    MISC SHARED COMPONENTS
 ════════════════════════════════════════ */
 
-/* ── Logo mark (standalone, used outside #navbar) ── */
+/* ── Logo mark (standalone, outside #navbar) ── */
 .nav-logo {
   display: flex;
   align-items: center;
@@ -543,7 +756,7 @@ body.fonts-ready .nav-logo-secondary { opacity: 1; }
   transition: transform 0.12s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s;
 }
 
-/* ── Shared section/layout helpers ── */
+/* ── Shared section / layout helpers ── */
 .container {
   width: 100%;
   max-width: var(--container-max, 1200px);
@@ -732,27 +945,11 @@ body.fonts-ready .nav-logo-secondary { opacity: 1; }
 .orb-gold { background: radial-gradient(circle, rgba(201,168,76,0.35), transparent 70%); }
 .orb-blue { background: radial-gradient(circle, rgba(59,130,246,0.25), transparent 70%); }
 
-/* ── Scroll reveal ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
-              transform 0.7s cubic-bezier(0.16,1,0.3,1);
-}
-
-.reveal.in-view { opacity: 1; transform: none; }
-
-.d1 { transition-delay: 0.08s; }
-.d2 { transition-delay: 0.16s; }
-.d3 { transition-delay: 0.24s; }
-.d4 { transition-delay: 0.32s; }
-.d5 { transition-delay: 0.40s; }
-
 /* ── Mono helper ── */
 .mono { font-family: var(--font-mono); }
 
-.text-gold  { color: var(--chamber-gold); }
-.text-center{ text-align: center; }
+.text-gold   { color: var(--chamber-gold); }
+.text-center { text-align: center; }
 
 /* ════════════════════════════════════════
    RESPONSIVE
@@ -766,28 +963,22 @@ body.fonts-ready .nav-logo-secondary { opacity: 1; }
 }
 
 @media (max-width: 768px) {
-  /* Navbar */
   #navbar               { padding: 0 20px; }
   #navbar.scrolled      { left: 3%; right: 3%; padding: 0 18px; }
 
-  /* Mobile menu — bigger touch targets, better spacing */
   .mobile-nav-links li a  { padding: 12px 24px; font-size: clamp(1.4rem, 6vw, 2rem); }
   .mobile-menu-footer     { flex-direction: column; gap: 12px; width: 100%; padding: 0 32px; }
   .mobile-menu-footer a   { text-align: center; width: 100%; padding: 14px 24px; font-size: 14px; }
 
-  /* Footer */
   .footer-grid            { grid-template-columns: 1fr 1fr; gap: 32px; }
   .footer-bottom          { flex-direction: column; text-align: center; gap: 8px; }
 
-  /* Shared section padding */
   .section                { padding-top: 64px; padding-bottom: 64px; }
 }
 
 @media (max-width: 480px) {
-  /* Navbar pill on small screens */
   #navbar.scrolled        { left: 2%; right: 2%; padding: 0 14px; }
 
-  /* Footer single col */
   .footer-grid            { grid-template-columns: 1fr; gap: 28px; }
   .footer-bottom          { flex-direction: column; text-align: center; }
 }

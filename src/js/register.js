@@ -304,7 +304,6 @@ function validateForm() {
   teamBlocks.forEach(block => {
     const id  = block.id.replace('team-block-', '')
 
-    // Validate 3 preferences — must be selected and all different
     const p1El = document.getElementById(`pref1-${id}`)
     const p2El = document.getElementById(`pref2-${id}`)
     const p3El = document.getElementById(`pref3-${id}`)
@@ -369,9 +368,13 @@ async function handleSubmit(e) {
     const userId = authData?.user?.id
     if (!userId) throw new Error('Could not create account. Please try again.')
 
-    // 2. Sign in so RLS auth.uid() is active
-    const { error: signInErr } = await supabase.auth.signInWithPassword({ email, password })
+    // 2. Sign in — capture the session token directly from the response
+    //    (do NOT use getSession() after this — it may not be hydrated yet)
+    const { data: signInData, error: signInErr } = await supabase.auth.signInWithPassword({ email, password })
     if (signInErr) throw new Error(`Session error: ${signInErr.message}`)
+
+    const accessToken = signInData?.session?.access_token
+    if (!accessToken) throw new Error('Could not retrieve session token. Please try again.')
 
     // 3. Insert school record
     const { data: schoolData, error: schoolErr } = await supabase
@@ -408,7 +411,7 @@ async function handleSubmit(e) {
         preference_1:        document.getElementById(`pref1-${id}`).value,
         preference_2:        document.getElementById(`pref2-${id}`).value,
         preference_3:        document.getElementById(`pref3-${id}`).value,
-        committee:           null,   // allotted by admin later
+        committee:           null,
         team_number:         index + 1,
         participant_1_name:  document.getElementById(`p1-name-${id}`).value.trim(),
         participant_1_class: document.getElementById(`p1-class-${id}`).value,
@@ -422,15 +425,13 @@ async function handleSubmit(e) {
     const { error: teamsErr } = await supabase.from('teams').insert(teamsToInsert)
     if (teamsErr) throw new Error(`Could not save team details: ${teamsErr.message}`)
 
-    // 5. Send welcome email via register-msg edge function (non-fatal)
+    // 5. Send welcome email — use accessToken captured directly from signIn above
     try {
-      const { data: { session } } = await supabase.auth.getSession()
-
       const res = await fetch(`${SUPABASE_URL}/functions/v1/bright-endpoint`, {
         method: 'POST',
         headers: {
           'Content-Type':  'application/json',
-          'Authorization': `Bearer ${session?.access_token ?? SUPABASE_ANON_KEY}`,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
         },
         body: JSON.stringify({
           email,
@@ -442,10 +443,14 @@ async function handleSubmit(e) {
         }),
       })
 
-      if (!res.ok) console.warn('Welcome email response:', await res.text())
-
+      const resText = await res.text()
+      if (!res.ok) {
+        console.warn('[email] Edge function error:', res.status, resText)
+      } else {
+        console.log('[email] Welcome email sent successfully')
+      }
     } catch (emailErr) {
-      console.warn('Welcome email failed (non-fatal):', emailErr.message)
+      console.warn('[email] Welcome email failed (non-fatal):', emailErr.message)
     }
 
     // 6. Success

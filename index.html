@@ -13,6 +13,9 @@
   <link rel="stylesheet" href="src/css/animations.css" />
   <link rel="stylesheet" href="src/css/components.css" />
   <link rel="stylesheet" href="src/css/home.css" />
+
+  <link rel="canonical" href="https://www.jaipuriasymposium.com/" />
+
   <link rel="preload" href="/assets/images/logo.png" as="image" type="image/png">
   <script>
   document.addEventListener("DOMContentLoaded", () => {
@@ -50,6 +53,33 @@
       "url": "https://jaipuriasymposium.org/"
     }
   ]
+  "@type": "Event",
+  "name": "Jaipuria Symposium 2026",
+  "alternateName": "JS 2026",
+  "description": "Jaipuria Symposium 2026 is a two-day inter-school debate competition hosted by Seth M. R. Jaipuria School, Lucknow. Four councils, five debate rounds, open to students in Classes 9–12.",
+  "startDate": "2026-08-07T07:30:00+05:30",
+  "endDate": "2026-08-08T18:00:00+05:30",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "Place",
+    "name": "Seth M. R. Jaipuria School",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lucknow",
+      "addressRegion": "Uttar Pradesh",
+      "addressCountry": "IN"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "Seth M. R. Jaipuria School, Lucknow",
+    "url": "https://jaipuriasymposium.org"
+  },
+  "url": "https://jaipuriasymposium.org",
+  "image": "https://jaipuriasymposium.org/assets/Brochure_Cover-BCidY9Gs.jpg",
+  "typicalAgeRange": "14-18",
+  "registrationDeadline": "2026-05-09",
 }
 </script>
 
@@ -74,6 +104,14 @@
 </head>
 <body>
   
+  <div id="page-loader">
+  <div class="loader-inner">
+    <img src="src/assets/images/logo.png" alt="" class="loader-logo" />
+    <div class="loader-ring"></div>
+  </div>
+</div>
+
+
 <div id="page">
   <div id="cur-dot"  aria-hidden="true"></div>
   <div id="cur-ring" aria-hidden="true"></div>
@@ -138,7 +176,7 @@
           <span class="hero-line-1">Jaipuria</span>
           <span class="hero-line-2">Symposium</span>
         </h1>
-        <p class="hero-tagline">&ldquo;Reason. Reform. Rise.&rdquo;</p>
+        <p class="hero-tagline">Reason. Reform. Rise.</p>
         <span class="hero-date">JS 2026 &nbsp;&middot;&nbsp; LUCKNOW, INDIA</span>
         <div class="hero-actions">
           <a href="register.html" class="btn btn-primary magnetic">Register Your School <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -177,25 +215,6 @@
   </div>
 </section>
 
-  <section class="hero-video" id="heroVideoSection">
-
-  <video 
-    id="heroVideo"
-    class="hero-video__media"
-    muted
-    playsinline
-    preload="metadata"
-  >
-    <source src="src/assets/videos/teaser.mp4" type="video/mp4">
-  </video>
-
-  <div class="hero-video__overlay"></div>
-
-  <button class="hero-video__sound" id="soundToggle">
-    🔊 Sound
-  </button>
-
-</section>
 
   <!-- ABOUT INTRO -->
   <section class="section about-intro">
@@ -207,8 +226,15 @@
           <h2 class="about-quote">Where young minds learn to <em>shape the world.</em></h2>
         </div>
         <div class="about-intro-right reveal d2">
-          <p style="margin-bottom:24px;">In a city where conversation has long been an art, Lucknow’s legacy of tehzeeb and thoughtful discourse finds new expression in the Jaipuria Symposium. Rooted in a tradition that values depth over noise, the Symposium offers a space where dialogue is refined, not raised — where participants are encouraged not just to argue, but to understand, question, and engage with purpose.</p>
-          <p style="margin-bottom:40px;">Over two days, the Symposium unfolds through a progression of formats — from Oxford-style debates to Turncoat and Parliamentary rounds—each designed to test clarity, adaptability, and collaboration. More than a competition, it is a transformative experience where ideas evolve, perspectives deepen, and dialogue becomes a tool for insight, empathy, and meaningful change.</p>
+          <p style="margin-bottom:24px;">In a city where conversation has long been an art, where words are chosen with care and disagreements are shaped with grace, the spirit of dialogue finds a home once again.</p>
+          <p style="margin-bottom:24px;">Lucknow, rooted in tehzeeb and meaningful exchange, has always understood that true discourse is defined not by volume, but by value. Here, much like its cuisine, conversation carries its own zaiqa, layered, deliberate, and memorable. The Jaipuria Symposium builds on this legacy, not just as an event, but as a continuation of a culture that values the power of words to shape thought and action.</p>
+          <p style="margin-bottom:24px;">At a time when noise often replaces expression and division replaces dialogue, the Symposium offers a pause. It is a space where voices are refined, where participants are encouraged not only to argue, but to understand and engage deeply with ideas.</p>
+          <p style="margin-bottom:24px;">Held from 7th to 8th August, it moves through Oxford-style debate, Turncoat, and Parliamentary formats, each designed to challenge how participants think.</p>
+          <p style="margin-bottom:24px;">The Jaipuria Symposium is more than a debate. It is where ideas are tested, perspectives evolve, and dialogue truly begins.</p>
+          <p>Welcome to Jaipuria Symposium 2026.</p>
+        <p style="margin-bottom:60px;">
+          Where ideas are tested, perspectives are transformed, and dialogue truly begins.
+          </p>
           <a href="about-symposium.html" class="btn btn-outline">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
@@ -247,7 +273,7 @@
         Explore the complete overview of Jaipuria Symposium 2026 — councils, formats, rules, and participation details. Download the official brochure to prepare and represent your school with clarity.
       </p>
 
-      <a href="src/assets/documents/JS_Brochure.pdf" class="btn btn-primary magnetic">Download Brochure <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="https://www.jaipuriasymposium.org/assets/documents/JS_Brochure.pdf" class="btn btn-primary magnetic">Download Brochure <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     </div>
 
     <div class="brochure-visual tilt-card">
@@ -356,7 +382,7 @@
         <a href="register.html" class="btn btn-primary magnetic reveal d3" style="padding:18px 44px;font-size:13px;">Register Your School <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         <a href="resources.html" class="btn btn-outline reveal d4" style="padding:18px 44px;font-size:13px;">Participant Resources</a>
       </div>
-      <p class="cta-deadline reveal d5">REGISTRATION CLOSES &nbsp;&middot;&nbsp; 15 JULY 2026</p>
+      <p class="cta-deadline reveal d5">REGISTRATION CLOSES &nbsp;&middot;&nbsp; 9 MAY 2026</p>
     </div>
   </section>
 
@@ -369,7 +395,7 @@
     <img src="src/assets/images/logo.png" alt="Jaipuria Symposium 2026" class="nav-logo-img" />
   </a>
   <p>An inter-school debate symposium hosted by Seth M. R. Jaipuria School, Lucknow. Second edition — August 7–8, 2026.</p>
-  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">&ldquo;Reason. Reform. Rise.&rdquo;</p>
+  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">Reason. Reform. Rise.</p>
   <div class="footer-socials" style="margin-top:20px;">
     <a href="https://www.instagram.com/jaipuriamunanddebate/" aria-label="Instagram">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -420,10 +446,10 @@
 
 </div>
 
-  <script type="module" src="src/js/cursor.js"></script>
-  <script type="module" src="src/js/globe.js"></script>
-  <script type="module" src="src/js/tilt.js"></script>
-  <script type="module" src="src/js/main.js"></script>
+  <script type="module" src="src/js/cursor.js" defer></script>
+  <script type="module" src="src/js/globe.js" defer></script>
+  <script type="module" src="src/js/tilt.js" defer></script>
+  <script type="module" src="src/js/main.js" defer></script>
 
   <script>
     (function () {

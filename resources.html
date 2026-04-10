@@ -19,11 +19,8 @@
   <link rel="stylesheet" href="src/css/components.css" />
   <link rel="stylesheet" href="src/css/resources.css" />
 
-  <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-    window.scrollTo(0, 0)
-    document.fonts.ready.then(() => document.body.classList.add('fonts-ready'))
-  </script>
+    <link rel="canonical" href="https://www.jaipuriasymposium.com/resources" />
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,6 +70,13 @@
   <style>#navbar .hide-on-home { display: none; } #mobile-menu .hide-on-home { display: none; }</style>
 </head>
 <body>
+  <div id="page-loader" class="active">
+    <div class="loader-inner">
+      <img src="src/assets/images/logo.png" class="loader-logo" />
+      <div class="loader-ring"></div>
+    </div>
+  </div>
+
 
   <div id="cur-dot"  aria-hidden="true"></div>
   <div id="cur-ring" aria-hidden="true"></div>
@@ -153,7 +157,7 @@
         <div class="bg-guide-body">
           <div class="bg-guide-committee-tag">ERT</div>
           <div class="bg-guide-title">Economic Round Table</div>
-          <div class="bg-guide-topic">Topic: To Be Announced</div>
+          <div class="bg-guide-topic">Theme: To Be Announced</div>
           <div class="bg-guide-footer">
             <span class="bg-guide-status coming-soon">Coming Soon</span>
           </div>
@@ -165,7 +169,7 @@
         <div class="bg-guide-body">
           <div class="bg-guide-committee-tag">SHC</div>
           <div class="bg-guide-title">Social &amp; Humanitarian Council</div>
-          <div class="bg-guide-topic">Topic: To Be Announced</div>
+          <div class="bg-guide-topic">Theme: To Be Announced</div>
           <div class="bg-guide-footer">
             <span class="bg-guide-status coming-soon">Coming Soon</span>
           </div>
@@ -177,7 +181,7 @@
         <div class="bg-guide-body">
           <div class="bg-guide-committee-tag">TIF</div>
           <div class="bg-guide-title">Tech &amp; Innovation Forum</div>
-          <div class="bg-guide-topic">Topic: To Be Announced</div>
+          <div class="bg-guide-topic">Theme: To Be Announced</div>
           <div class="bg-guide-footer">
             <span class="bg-guide-status coming-soon">Coming Soon</span>
           </div>
@@ -189,7 +193,7 @@
         <div class="bg-guide-body">
           <div class="bg-guide-committee-tag">PCC</div>
           <div class="bg-guide-title">Political &amp; Cultural Council</div>
-          <div class="bg-guide-topic">Topic: To Be Announced</div>
+          <div class="bg-guide-topic">Theme: To Be Announced</div>
           <div class="bg-guide-footer">
             <span class="bg-guide-status coming-soon">Coming Soon</span>
           </div>
@@ -203,12 +207,6 @@
 <!-- ══ DOCUMENTATION ══════════════════════════════════════════════════ -->
 <section class="section" style="background:var(--midnight-navy);">
   <div class="container">
-
-    <div class="docs-divider reveal">
-      <div class="docs-divider-line"></div>
-      <div class="docs-divider-label">Documentation</div>
-      <div class="docs-divider-line"></div>
-    </div>
 
     <div class="section-header reveal">
       <span class="section-label">Official Documents</span>
@@ -225,7 +223,7 @@
           <span class="doc-card-format">PDF</span>
         </div>
         <div class="doc-card-title">Brochure</div>
-        <p class="doc-card-desc">The complete guide — rules of procedure, position paper writing, speech structure, and delegate etiquette.</p>
+        <p class="doc-card-desc">Access the brochure of Jaipuria Symposium 2026.</p>
         <span class="doc-card-coming">Coming Soon</span>
       </div>
 
@@ -257,7 +255,7 @@
           <div class="doc-card-type-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
           <span class="doc-card-format">DOCX</span>
         </div>
-        <div class="doc-card-title">Council Documentation Format</div>
+        <div class="doc-card-title">Consensus Paper Format</div>
         <p class="doc-card-desc">Official template for drafting working papers, draft resolutions, and amendments.</p>
         <span class="doc-card-coming">Coming Soon</span>
       </div>
@@ -338,7 +336,7 @@
     <img src="src/assets/images/logo.png" alt="Jaipuria Symposium 2026" class="nav-logo-img" />
   </a>
   <p>An inter-school debate symposium hosted by Seth M. R. Jaipuria School, Lucknow. Second edition — August 7–8, 2026.</p>
-  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">&ldquo;Reason. Reform. Rise.&rdquo;</p>
+  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">Reason. Reform. Rise.</p>
   <div class="footer-socials" style="margin-top:20px;">
     <a href="https://www.instagram.com/jaipuriamunanddebate/" aria-label="Instagram">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -387,9 +385,9 @@
     </div>
   </footer>
 
-  <script type="module" src="src/js/cursor.js"></script>
-  <script type="module" src="src/js/main.js"></script>
-  <script type="module" src="src/js/guides.js"></script>
+  <script type="module" src="src/js/cursor.js" defer></script>
+  <script type="module" src="src/js/main.js" defer></script>
+  <script type="module" src="src/js/guides.js" defer></script>
   <script>
     (function () {
       var navbar = document.getElementById('navbar');

@@ -20,11 +20,8 @@
   <link rel="stylesheet" href="src/css/page.css" />
   <link rel="stylesheet" href="src/css/team.css" />
 
-  <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-    window.scrollTo(0, 0)
-    document.fonts.ready.then(() => document.body.classList.add('fonts-ready'))
-  </script>
+  <link rel="canonical" href="https://www.jaipuriasymposium.com/team" />
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,6 +71,13 @@
   <style>#navbar .hide-on-home { display: none; } #mobile-menu .hide-on-home { display: none; }</style>
 </head>
 <body>
+
+    <div id="page-loader" class="active">
+    <div class="loader-inner">
+      <img src="src/assets/images/logo.png" class="loader-logo" />
+      <div class="loader-ring"></div>
+    </div>
+  </div>
 
   <div id="cur-dot"  aria-hidden="true"></div>
   <div id="cur-ring" aria-hidden="true"></div>
@@ -136,8 +140,8 @@
       <div class="page-hero-content">
         <p class="label">The People</p>
         <div class="gold-line" aria-hidden="true"></div>
-        <h1 class="page-hero-title">The Minds <em class="shimmer">Behind the Stage.</em></h1>
-        <p class="page-hero-sub">Every debate needs a stage, every stage needs a crew. Meet the Directors, Deputy Directors, Tech Team, and Faculty who make Jaipuria Symposium 2026 possible.</p>
+        <h1 class="page-hero-title">The Minds <em class="shimmer">Behind The Stage.</em></h1>
+        <p class="page-hero-sub">Every debate needs a stage, every stage needs a crew. Meet the Directors, Deputy Directors, Faculty and all the teams who make Jaipuria Symposium 2026 possible.</p>
       </div>
     </div>
   </header>
@@ -155,7 +159,7 @@
     <div class="split-stage directors-stage" role="group" aria-label="Directors">
       <div class="split-half left-half" role="button" tabindex="0" aria-label="Director">
         <div class="split-photo">
-          <img src="src/assets/images/director-1.jpg" alt="Aryaman Jain" />
+          <img src="src/assets/images/director-1.webp" alt="Aryaman Jain" />
         </div>
         <div class="split-overlay" aria-hidden="true"></div>
         <div class="split-gold-line" aria-hidden="true"></div>
@@ -167,7 +171,7 @@
       <div class="split-seam" aria-hidden="true"></div>
       <div class="split-half right-half" role="button" tabindex="0" aria-label="Director">
         <div class="split-photo">
-          <img src="src/assets/images/director-2.jpg" alt="Aarna Tiwari" />
+          <img src="src/assets/images/director-2.png" alt="Aarna Tiwari" />
         </div>
         <div class="split-overlay" aria-hidden="true"></div>
         <div class="split-gold-line" aria-hidden="true"></div>
@@ -192,10 +196,10 @@
       <h2>Deputy Directors</h2>
     </div>
 
-    <div class="split-stage deputies deputies-stage" role="group" aria-label="Deputy Directors">
-      <div class="split-half left-half" role="button" tabindex="0" aria-label="Deputy Director">
+    <div class="split-stage directors-stage" role="group" aria-label="Directors">
+      <div class="split-half left-half" role="button" tabindex="0" aria-label="Director">
         <div class="split-photo">
-          <div class="split-placeholder"><img src="src/assets/images/deputy-1.jpg" alt="Abhyuday Pratap Singh" /></div>
+          <img src="src/assets/images/deputy-1.webp" alt="Abhyudaya Pratap Singh" />
         </div>
         <div class="split-overlay" aria-hidden="true"></div>
         <div class="split-gold-line" aria-hidden="true"></div>
@@ -205,9 +209,9 @@
         </div>
       </div>
       <div class="split-seam" aria-hidden="true"></div>
-      <div class="split-half right-half" role="button" tabindex="0" aria-label="Deputy Director">
+      <div class="split-half right-half" role="button" tabindex="0" aria-label="Director">
         <div class="split-photo">
-          <div class="split-placeholder"><img src="src/assets/images/deputy-2.jpg" alt="Shivangi Singh" /></div>
+          <img src="src/assets/images/deputy-2.webp" alt="Shivangi Singh" />
         </div>
         <div class="split-overlay" aria-hidden="true"></div>
         <div class="split-gold-line" aria-hidden="true"></div>
@@ -233,37 +237,365 @@
       <p>The crew that built the platform, managed systems, and kept everything running.</p>
     </div>
 
-    <div class="tech-stage" role="group" aria-label="Tech Team">
-      <div class="tech-panel" role="button" tabindex="0"><div class="tech-photo"><div class="tech-placeholder"><span class="tech-initials-bg">VS</span></div></div><div class="tech-overlay" aria-hidden="true"></div><div class="tech-seam" aria-hidden="true"></div><div class="tech-gold-line" aria-hidden="true"></div><span class="tech-index" aria-hidden="true">01</span><div class="tech-label-collapsed" aria-hidden="true"><span>[Name]</span></div><div class="tech-name-block"><p class="tech-role">Lead Developer</p><h4 class="tech-name">[Tech<br>Member Name]</h4><p class="tech-sub">Class XII · JS Lucknow</p></div></div>
-      <div class="tech-panel" role="button" tabindex="0"><div class="tech-photo"><div class="tech-placeholder"><span class="tech-initials-bg">AR</span></div></div><div class="tech-overlay" aria-hidden="true"></div><div class="tech-seam" aria-hidden="true"></div><div class="tech-gold-line" aria-hidden="true"></div><span class="tech-index" aria-hidden="true">02</span><div class="tech-label-collapsed" aria-hidden="true"><span>[Name]</span></div><div class="tech-name-block"><p class="tech-role">UI / UX Designer</p><h4 class="tech-name">[Tech<br>Member Name]</h4><p class="tech-sub">Class XII · JS Lucknow</p></div></div>
-      <div class="tech-panel" role="button" tabindex="0"><div class="tech-photo"><div class="tech-placeholder"><span class="tech-initials-bg">PG</span></div></div><div class="tech-overlay" aria-hidden="true"></div><div class="tech-seam" aria-hidden="true"></div><div class="tech-gold-line" aria-hidden="true"></div><span class="tech-index" aria-hidden="true">03</span><div class="tech-label-collapsed" aria-hidden="true"><span>[Name]</span></div><div class="tech-name-block"><p class="tech-role">Backend Developer</p><h4 class="tech-name">[Tech<br>Member Name]</h4><p class="tech-sub">Class XI · JS Lucknow</p></div></div>
-      <div class="tech-panel" role="button" tabindex="0"><div class="tech-photo"><div class="tech-placeholder"><span class="tech-initials-bg">KS</span></div></div><div class="tech-overlay" aria-hidden="true"></div><div class="tech-seam" aria-hidden="true"></div><div class="tech-gold-line" aria-hidden="true"></div><span class="tech-index" aria-hidden="true">04</span><div class="tech-label-collapsed" aria-hidden="true"><span>[Name]</span></div><div class="tech-name-block"><p class="tech-role">Systems &amp; Data</p><h4 class="tech-name">[Tech<br>Member Name]</h4><p class="tech-sub">Class XII · JS Lucknow</p></div></div>
-      <div class="tech-panel" role="button" tabindex="0"><div class="tech-photo"><div class="tech-placeholder"><span class="tech-initials-bg">RM</span></div></div><div class="tech-overlay" aria-hidden="true"></div><div class="tech-seam" aria-hidden="true"></div><div class="tech-gold-line" aria-hidden="true"></div><span class="tech-index" aria-hidden="true">05</span><div class="tech-label-collapsed" aria-hidden="true"><span>[Name]</span></div><div class="tech-name-block"><p class="tech-role">AV &amp; Media</p><h4 class="tech-name">[Tech<br>Member Name]</h4><p class="tech-sub">Class XI · JS Lucknow</p></div></div>
-      <div class="tech-panel" role="button" tabindex="0"><div class="tech-photo"><div class="tech-placeholder"><span class="tech-initials-bg">DA</span></div></div><div class="tech-overlay" aria-hidden="true"></div><div class="tech-gold-line" aria-hidden="true"></div><span class="tech-index" aria-hidden="true">06</span><div class="tech-label-collapsed" aria-hidden="true"><span>[Name]</span></div><div class="tech-name-block"><p class="tech-role">Content &amp; Social</p><h4 class="tech-name">[Tech<br>Member Name]</h4><p class="tech-sub">Class XI · JS Lucknow</p></div></div>
+    <div class="team-photo-card">
+  <div class="team-photo-wrap">
+    <img src="src/assets/images/tech-team.webp" alt="Jaipuria Symposium 2026 Team" class="team-photo" />
+  </div>
+  <div class="team-photo-caption">
+    <div class="caption-row">
+      <span class="caption-label">Standing (L–R)</span>
+      <span class="caption-names">Aryav Tiwari, Vyoum Raghuvanshi, Parth Shekhar, Arya Vardhan Singh, Astitva Singh, Aarav Garg, Shaurya Shahi, Samar Veer Singh</span>
     </div>
+    <div class="caption-row">
+      <span class="caption-label">Sitting (L–R)</span>
+      <span class="caption-names">Shivangi Singh, Aryaman Jain, Aarna Tiwari, Abhyudaya Pratap Singh, Sudev Nair</span>
+    </div>
+  </div>
+</div>
 
     <!-- ══ DIVIDER ════════════════════════════════════════════════════════ -->
+    <div class="team-divider-row">
+      <div class="tdivider-line"></div>
+      <span class="tdivider-label">Admin Team</span>
+      <div class="tdivider-line right"></div>
+    </div>
+
+    <!-- ══ Admin TEAM ══════════════════════════════════════════════════════ -->
+    <div class="team-preamble" style="padding-top:0;">
+      <p class="label">Behind the Screens</p>
+      <div class="gold-line" aria-hidden="true"></div>
+      <h2>Admin Team</h2>
+      <p>The backbone that ensured seamless coordination, structure, and execution at every step.</p>
+    </div>
+
+    <div class="team-photo-card">
+  <div class="team-photo-wrap">
+    <img src="src/assets/images/admin-team.webp" alt="Jaipuria Symposium 2026 Team" class="team-photo" />
+  </div>
+  <div class="team-photo-caption">
+    <div class="caption-row">
+      <span class="caption-label">Standing (L–R)</span>
+      <span class="caption-names">Parnika Sharma, Sanvi Tandon, Akanksha Singh, Avani Patel, Ankita Singh, Ichha Singh, Shivi Singh, Abhishyant Saini</span>
+    </div>
+    <div class="caption-row">
+      <span class="caption-label">Sitting (L–R)</span>
+      <span class="caption-names">Misha Singh, Shivangi Singh, Aryaman Jain, Aarna Tiwari, Abhyudaya Pratap Singh, Ashhar Abidi</span>
+    </div>
+  </div>
+</div>
+
+    <!-- ══ DIVIDER ════════════════════════════════════════════════════════ -->
+    <div class="team-divider-row">
+      <div class="tdivider-line"></div>
+      <span class="tdivider-label">Finance Team</span>
+      <div class="tdivider-line right"></div>
+    </div>
+
+    <!-- ══ Finance TEAM ══════════════════════════════════════════════════════ -->
+    <div class="team-preamble" style="padding-top:0;">
+      <p class="label">Behind the Screens</p>
+      <div class="gold-line" aria-hidden="true"></div>
+      <h2>Finance Team</h2>
+      <p>The minds that managed resources smartly, keeping every plan financially sound and sustainable.</p>
+    </div>
+
+    <div class="team-photo-card">
+  <div class="team-photo-wrap">
+    <img src="src/assets/images/finance-team.webp" alt="Jaipuria Symposium 2026 Team" class="team-photo" />
+  </div>
+  <div class="team-photo-caption">
+    <div class="caption-row">
+      <span class="caption-label">Standing (L–R)</span>
+      <span class="caption-names">Araadhya Agarwal, Shaurya Gupta</span>
+    </div>
+    <div class="caption-row">
+      <span class="caption-label">Sitting (L–R)</span>
+      <span class="caption-names">Shaan Garg, Shivangi Singh, Aryaman Jain, Aarna Tiwari, Abhyudaya Pratap Singh, Adamya Pratap Singh</span>
+    </div>
+  </div>
+</div>
+
+    <!-- ══ DIVIDER ════════════════════════════════════════════════════════ -->
+    <div class="team-divider-row">
+      <div class="tdivider-line"></div>
+      <span class="tdivider-label">Photography Team</span>
+      <div class="tdivider-line right"></div>
+    </div>
+
+    <!-- ══ PHOTOGRAPHY TEAM ══════════════════════════════════════════════════════ -->
+    <div class="team-preamble" style="padding-top:0;">
+      <p class="label">Behind the Screens</p>
+      <div class="gold-line" aria-hidden="true"></div>
+      <h2>Photography Team</h2>
+      <p>The storytellers who captured every moment, turning memories into timeless visuals.</p>
+    </div>
+
+    <div class="team-photo-card">
+  <div class="team-photo-wrap">
+    <img src="src/assets/images/photography-team.webp" alt="Jaipuria Symposium 2026 Team" class="team-photo" />
+  </div>
+  <div class="team-photo-caption">
+    <div class="caption-row">
+      <span class="caption-label">Sitting (L–R)</span>
+      <span class="caption-names">Suryansh Pratap Singh, Shivangi Singh, Aryaman Jain, Aarna Tiwari, Abhyudaya Pratap Singh, Aarnav Kalani</span>
+    </div>
+  </div>
+</div>
+
+    <!-- ══ DIVIDER ════════════════════════════════════════════════════════ -->
+    <div class="team-divider-row">
+      <div class="tdivider-line"></div>
+      <span class="tdivider-label">Public Relations Team</span>
+      <div class="tdivider-line right"></div>
+    </div>
+
+    <!-- ══ PR TEAM ══════════════════════════════════════════════════════ -->
+    <div class="team-preamble" style="padding-top:0;">
+      <p class="label">Behind the Screens</p>
+      <div class="gold-line" aria-hidden="true"></div>
+      <h2>Public Relations Team</h2>
+      <p>The voice of the event, shaping perception and building strong outreach and engagement.</p>
+    </div>
+
+    <div class="team-photo-card">
+  <div class="team-photo-wrap">
+    <img src="src/assets/images/pr-team.webp" alt="Jaipuria Symposium 2026 Team" class="team-photo" />
+  </div>
+  <div class="team-photo-caption">
+    <div class="caption-row">
+      <span class="caption-label">Standing (L–R)</span>
+      <span class="caption-names">Punya Goel, Abhedya Singh, Ananya Rai, Renee Rastogi, Vivaan Singh, Vihaan Sharma</span>
+    </div>
+    <div class="caption-row">
+      <span class="caption-label">Sitting (L–R)</span>
+      <span class="caption-names">Anushha Sharma, Shivangi Singh, Aryaman Jain, Aarna Tiwari, Abhyudaya Pratap Singh</span>
+    </div>
+  </div>
+</div>
+    <!-- ══ DIVIDER ════════════════════════════════════════════════════════ -->
+    <div class="team-divider-row">
+      <div class="tdivider-line"></div>
+      <span class="tdivider-label">Cultural Team</span>
+      <div class="tdivider-line right"></div>
+    </div>
+
+    <!-- ══ Cultural TEAM ══════════════════════════════════════════════════════ -->
+    <div class="team-preamble" style="padding-top:0;">
+      <p class="label">Behind the Screens</p>
+      <div class="gold-line" aria-hidden="true"></div>
+      <h2>Cultural Team</h2>
+      <p>The creative force that infused energy, expression, and vibrance into the entire experience.</p>
+    </div>
+
+    <div class="team-photo-card">
+  <div class="team-photo-wrap">
+    <img src="src/assets/images/cultural-team.webp" alt="Jaipuria Symposium 2026 Team" class="team-photo" />
+  </div>
+  <div class="team-photo-caption">
+    <div class="caption-row">
+      <span class="caption-label">Standing (L–R)</span>
+      <span class="caption-names">Garv Agarwal, Kashvi Singla, Pavni Agarwal</span>
+    </div>
+    <div class="caption-row">
+      <span class="caption-label">Sitting (L–R)</span>
+      <span class="caption-names">Shivangi Singh, Aryaman Jain, Aarna Tiwari, Abhyudaya Pratap Singh, Karnika Singh</span>
+    </div>
+  </div>
+</div>
 
 
     <!-- ══ FACULTY ════════════════════════════════════════════════════════ -->
-    <section class="section advisors-wrap" aria-labelledby="advisors-heading">
-      <div class="container">
-            <div class="team-divider-row" style="padding-top: 0px;">
+<section class="principal-section" aria-labelledby="principal-heading">
+  <div class="container">
+
+    <!-- Divider -->
+    <div class="team-divider-row">
       <div class="tdivider-line"></div>
       <span class="tdivider-label">Faculty Advisors</span>
       <div class="tdivider-line right"></div>
     </div>
-        <div class="reveal" style="margin-bottom:52px;">
-          <p class="label">Guided By</p>
-          <div class="gold-line" aria-hidden="true"></div>
-          <h2 id="advisors-heading" style="font-size:var(--text-display);letter-spacing:-0.02em;margin-top:16px;">Faculty <em style="color:var(--chamber-gold);">Advisors.</em></h2>
+
+    <!-- Preeti Ma'am -->
+    <div class="principal-grid">
+
+      <!-- LEFT: PHOTO -->
+      <div class="principal-photo-wrap">
+        <div class="photo-box">
+          <img src="src/assets/images/preeti-maam.webp" alt="Dr. Preeti Awasthi Singh">
         </div>
-        <div class="advisors-grid">
-          <div class="advisor-card reveal"><div class="advisor-avatar"><img src="src/assets/images/preet-maam.jpg" alt="Dr. Preeti Awasthi Singh" /></div><h3 class="advisor-name">Dr. Preeti Awasthi Singh</h3><p class="advisor-role">Faculty Advisor</p></div>
-          <div class="advisor-card reveal d2"><div class="advisor-avatar"><img src="src/assets/images/preet-maam.jpg" alt="Mrs. Jaya Joshi" /></div><h3 class="advisor-name">Mrs. Jaya Joshi</h3><p class="advisor-role">Faculty Advisor</p></div>
+
+        <div class="principal-badge">
+          <div class="principal-badge-name">Dr. Preeti Awasthi Singh</div>
+          <div class="principal-badge-role">
+            MUN and Debate Coordinator · Seth M. R. Jaipuria School, Lucknow
+          </div>
         </div>
       </div>
-    </section>
+
+      <!-- RIGHT: MESSAGE -->
+      <div class="principal-message">
+        <h2 id="principal-heading">
+          Dr. Preeti's<br><em>Message.</em>
+        </h2>
+<p>Dear Students, Parents, and Esteemed Well-Wishers,</p>
+        <p>
+This vision is realised through a mission that is both purposeful and enduring. At SMRJ, we are committed to expanding our students’ horizons of knowledge and wisdom while building self-discipline, resilience, and strength of character. Guided by “सा विद्या या विमुक्तये”, we view education as a path to liberation and holistic growth. We encourage curiosity, independent thinking, dialogue, and respect, while fostering leadership, creativity, and responsibility. With equal emphasis on culture, environmental awareness, and global citizenship, we aim to nurture individuals who are principled, confident, and compassionate, ready to contribute meaningfully to society and the world.
+        </p>       <p>
+Anchored in this year’s guiding principle “Where Minds Debate, Ideas Converge, and Perspectives Transform through Conscious Collaboration”, the Symposium moves beyond the traditional binaries of opposition and victory. In a time when discourse is often reduced to assertion, it consciously reclaims debate as a disciplined pursuit of understanding, where the exchange of ideas is marked by rigour, respect and intellectual integrity.
+        </p>
+        <p>
+“Where Minds Debate” reflects the coming together of student voices from across the nation, each shaped by diverse academic and socio-cultural contexts. Participants engage deeply with contemporary issues, question assumptions and defend positions with clarity and conviction. Yet, what distinguishes The Jaipuria Symposium is its emphasis on conscious collaboration. In a thoughtfully designed environment that privileges dialogue over discord, participants are guided towards “Ideas Converge”, a process where contrasting viewpoints are critically examined, negotiated and meaningfully synthesised.
+        </p>
+        <p>
+The culmination of this journey lies in “Perspectives Transform.” Through formats such as the Consensus Paper, participants move beyond individual advocacy to collaborative authorship, arriving at positions grounded in shared understanding and balanced judgement. This transformation fosters intellectual humility, active listening and adaptability.
+</p>
+<p>
+More than an event, the Symposium is a meaningful pedagogical experience, one that prepares students to navigate complexity with discernment, empathy and confidence, inspiring dialogue that is both articulate and purposeful.</p>        
+
+<div class="principal-signature">
+          <div class="principal-sig-line"></div>
+          <div class="principal-sig-text">Dr. Preeti Awasthi Singh</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Jaya Ma'am -->
+    <div class="principal-grid" style="padding-top: 120px;">
+
+      <!-- LEFT: PHOTO -->
+      <div class="principal-photo-wrap">
+        <div class="photo-box">
+          <img src="src/assets/images/jaya-maam.webp" alt="Mrs. Jaya Joshi">
+        </div>
+
+        <div class="principal-badge">
+          <div class="principal-badge-name">Mrs. Jaya Joshi</div>
+          <div class="principal-badge-role">
+            Academic Coordinator - Middle School · Seth M. R. Jaipuria School, Lucknow
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: MESSAGE -->
+      <div class="principal-message">
+        <h2 id="principal-heading">
+          Mrs. Jaya's<br><em>Message.</em>
+        </h2>
+<p>Dear Students, Parents, and Esteemed Well-Wishers,
+</p>
+        <p>
+The Jaipuria Symposium seeks to create a meaningful intellectual space where students move beyond the impulse to simply argue, and instead engage with ideas in a thoughtful, balanced, and reflective manner. It encourages participants to listen with openness, appreciate differing viewpoints, and work towards solutions that are not individualistic, but collective in nature. In an increasingly complex world, such an approach becomes essential in shaping individuals who can navigate diversity with sensitivity and insight.</p>
+
+        <p>
+This platform is designed not merely to cultivate confident speakers, but to nurture individuals who are empathetic, self-aware, and capable of engaging with complexity without rushing to conclusions. Students are encouraged to question, to reflect, and to recognise that meaningful dialogue is not defined by the ability to win an argument, but by the willingness to understand. In this process, they begin to value the depth of ideas over the force of assertion.
+        </p>
+
+        <p>
+Every stage of the symposium—from inquiry and exploration to discussion and deliberation—invites students to step beyond their personal viewpoints and contribute to a larger, shared understanding. It fosters a spirit of collaboration where differences are not seen as barriers, but as opportunities for deeper learning. By engaging with diverse perspectives, participants learn to respect disagreement while still striving for convergence.</p>
+
+<p>Ultimately, the Jaipuria Symposium aims to instill in students the values of intellectual humility, mutual respect, and constructive dialogue. It is through such experiences that young minds are shaped into responsible thinkers and collaborative problem-solvers, prepared not only to express their ideas, but to listen, adapt, and contribute meaningfully to a more inclusive and thoughtful world.</p>
+        <div class="principal-signature">
+          <div class="principal-sig-line"></div>
+          <div class="principal-sig-text">Mrs. Jaya Joshi</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="principal-grid" style="padding-top: 120px;">
+
+      <!-- LEFT: PHOTO -->
+      <div class="principal-photo-wrap">
+        <div class="photo-box">
+          <img src="src/assets/images/aditya-sir.webp" alt="Mr. Aditya Mishra">
+        </div>
+
+        <div class="principal-badge">
+          <div class="principal-badge-name">Mr. Aditya Mishra</div>
+          <div class="principal-badge-role">
+            Faculty Advisor · Seth M. R. Jaipuria School, Lucknow
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: MESSAGE -->
+      <div class="principal-message">
+        <h2 id="principal-heading">
+          Mr. Aditya's<br><em>Message.</em>
+        </h2>
+<p>The Symposium, to me, feels like a live thinking ecosystem, where ideas aren’t just presented, but tested, reshaped, and sometimes completely reimagined. In a world that rewards quick opinions, this space asks students to slow down, engage deeply, and sit with complexity. Here, disagreement isn’t a dead end; it’s where better understanding begins. What makes Jaipuria Symposium 2026 stand out is how naturally it reflects the way young people think today: collaborative, curious, and unafraid to challenge the status quo.</p>
+        <div class="principal-signature">
+          <div class="principal-sig-line"></div>
+          <div class="principal-sig-text">Mr. Aditya Mishra</div>
+        </div>
+      </div>
+
+    </div>
+
+        <div class="principal-grid" style="padding-top: 120px;">
+
+      <!-- LEFT: PHOTO -->
+      <div class="principal-photo-wrap">
+        <div class="photo-box">
+          <img src="src/assets/images/bhavya-maam.webp" alt="Mrs. Bhavya Jain">
+        </div>
+
+        <div class="principal-badge">
+          <div class="principal-badge-name">Mrs. Bhavya Jain</div>
+          <div class="principal-badge-role">
+            Faculty Advisor · Seth M. R. Jaipuria School, Lucknow
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: MESSAGE -->
+      <div class="principal-message">
+        <h2 id="principal-heading">
+          Mrs. Bhavya's<br><em>Message.</em>
+        </h2>
+<p>The uniqueness of Jaipuria Symposium 2026 lies in its commitment to empowering students to think collaboratively while building consensus and crafting logical solutions to the challenges of today and tomorrow. It is my hope that as some of the brightest young minds engage in meaningful debate and deliberation, they not only sharpen their perspectives but also forge lasting bonds and carry back cherished memories of the experience.</p>
+        <div class="principal-signature">
+          <div class="principal-sig-line"></div>
+          <div class="principal-sig-text">Mrs. Bhavya Jain</div>
+        </div>
+      </div>
+
+    </div>
+
+            <div class="principal-grid" style="padding-top: 120px;">
+
+      <!-- LEFT: PHOTO -->
+      <div class="principal-photo-wrap">
+        <div class="photo-box">
+          <img src="src/assets/images/agriti-maam.webp" alt="Ms. Agriti Pandey">
+        </div>
+
+        <div class="principal-badge">
+          <div class="principal-badge-name">Ms. Agriti Pandey</div>
+          <div class="principal-badge-role">
+            Faculty Advisor · Seth M. R. Jaipuria School, Lucknow
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: MESSAGE -->
+      <div class="principal-message">
+        <h2 id="principal-heading">
+          Ms. Agriti's<br><em>Message.</em>
+        </h2>
+<p>At its heart, the Symposium is not merely an event, but a confluence of young voices, ideas, and possibilities,a space where thought finds expression, dialogue sparks understanding, and minds learn to listen as much as they speak. It is a celebration of inquiry, collaboration, and the quiet courage to question, creating an atmosphere where every participant becomes both a learner and a contributor.</p>
+        <div class="principal-signature">
+          <div class="principal-sig-line"></div>
+          <div class="principal-sig-text">Ms. Agriti Pandey</div>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+</section>
 
     <!-- ══ CTA ════════════════════════════════════════════════════════════ -->
     <section class="section team-cta" aria-labelledby="team-cta-heading">
@@ -271,9 +603,8 @@
       <div class="container">
         <div class="team-cta-inner">
           <p class="label reveal">Join the Movement</p>
-          <div class="gold-line reveal" aria-hidden="true"></div>
           <h2 id="team-cta-heading" class="reveal">Ready to Take <em>Your Seat?</em></h2>
-          <p class="reveal d1">Jaipuria Symposium 2026 is built by students, for students. Registration closes <strong>31 July 2026.</strong></p>
+          <p class="reveal d1">Jaipuria Symposium 2026 is built by students, for students. Registration closes <strong>9 May 2026.</strong></p>
           <div class="cta-row reveal d2">
             <a href="register.html" class="btn btn-primary magnetic">Register Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
             <a href="contact.html" class="btn btn-outline">Get in Touch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
@@ -293,7 +624,7 @@
     <img src="src/assets/images/logo.png" alt="Jaipuria Symposium 2026" class="nav-logo-img" />
   </a>
   <p>An inter-school debate symposium hosted by Seth M. R. Jaipuria School, Lucknow. Second edition — August 7–8, 2026.</p>
-  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">&ldquo;Reason. Reform. Rise.&rdquo;</p>
+  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">Reason. Reform. Rise.</p>
   <div class="footer-socials" style="margin-top:20px;">
     <a href="https://www.instagram.com/jaipuriamunanddebate/" aria-label="Instagram">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -349,9 +680,9 @@
       img.addEventListener('error', () => img.parentNode.classList.add('img-error'))
     })
   </script>
-  <script type="module" src="src/js/cursor.js"></script>
-  <script type="module" src="src/js/main.js"></script>
-  <script type="module" src="src/js/team.js"></script>
+  <script type="module" src="src/js/cursor.js" defer></script>
+  <script type="module" src="src/js/main.js" defer></script>
+  <script type="module" src="src/js/team.js" defer></script>
 
 </body>
 </html>

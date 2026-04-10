@@ -1,14 +1,4 @@
 User-agent: *
-Allow: /
+Disallow:
 
-# Block sensitive / useless pages
-Disallow: /admin
-Disallow: /dashboard
-Disallow: /login
-
-# Allow important assets
-Allow: /assets/
-Allow: /assets/images/
-
-# Sitemap location
-Sitemap: https://jaipuriasymposium.org/sitemap.xml
+Sitemap: https://yourdomain.com/sitemap.xml

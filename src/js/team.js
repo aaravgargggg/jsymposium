@@ -159,10 +159,8 @@ document.fonts.ready.then(() => document.body.classList.add('fonts-ready'))
 // ════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
   initHeroEntrance()
-  initSplitStage(document.querySelector('.directors-stage'))
-  initSplitStage(document.querySelector('.deputies-stage'))
+  document.querySelectorAll('.split-stage').forEach(initSplitStage)
   initTechStage()
   initDividers()
   initScrollAnimations()
-  initCursor()
 })

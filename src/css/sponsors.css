@@ -135,7 +135,7 @@
   background: var(--navy-card);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 28px 24px 24px;
+  padding: 35px 24px 24px;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -505,14 +505,10 @@
   max-width: 140px;
   width: auto;
   object-fit: contain;
-  filter: grayscale(100%) brightness(1.8) opacity(0.6);
   transition: filter 0.3s ease;
   display: block;
 }
 
-.marquee-item:hover img {
-  filter: grayscale(20%) brightness(1.1) opacity(1);
-}
 
 .marquee-item.img-error img {
   display: none;
@@ -703,7 +699,7 @@
   background: var(--navy-card);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
-  padding: 28px 24px;
+  padding: 45px 24px;
   display: flex;
   gap: 16px;
   align-items: flex-start;

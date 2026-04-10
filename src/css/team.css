@@ -895,3 +895,235 @@
     height: 128px;
   }
 }
+
+.principal-section {
+  background: var(--deep-void);
+  padding-bottom: 100px;
+}
+
+.principal-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.principal-photo-wrap {
+  position: sticky;
+  top: 100px;
+}
+
+.principal-photo {
+  width: 100%;
+  object-fit: contain;
+  aspect-ratio: 3/4;
+  background: var(--navy-card);
+  border: 1px solid var(--divider-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vice-principal-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--navy-card);
+  border: 1px solid var(--divider-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.vice-principal-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-box {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--navy-card);
+  border: 1px solid var(--divider-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.principal-photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--silver-mist);
+}
+
+.principal-photo-placeholder svg {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.4;
+}
+
+.principal-photo-placeholder span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.principal-photo::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, var(--navy-card), transparent);
+  pointer-events: none;
+}
+
+.principal-badge {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--navy-card);
+  border: 1px solid var(--divider-line);
+  border-radius: var(--radius-sm);
+}
+
+.principal-badge-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ivory-white);
+  margin-bottom: 4px;
+}
+
+.principal-badge-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chamber-gold);
+}
+
+.principal-message h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  color: var(--ivory-white);
+  line-height: 1.1;
+  margin: 16px 0 32px;
+  letter-spacing: -0.02em;
+}
+
+.principal-message h2 em {
+  font-style: italic;
+  color: var(--chamber-gold);
+}
+
+.principal-message p {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--silver-mist);
+  margin-bottom: 22px;
+}
+
+.principal-signature {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--divider-line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.principal-sig-line {
+  flex: 1;
+  height: 1px;
+  background: var(--divider-line);
+}
+
+.principal-sig-text {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-style: italic;
+  color: var(--chamber-gold);
+  white-space: nowrap;
+}
+
+.team-photo-card {
+  width: 100%;
+  border: 1px solid var(--divider-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--navy-card);
+}
+
+.team-photo-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.team-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-photo-caption {
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--divider-line);
+  background: rgba(201, 168, 76, 0.03);
+}
+
+.caption-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.caption-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--chamber-gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.caption-names {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--silver-mist);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .team-photo-wrap { aspect-ratio: 16 / 9; }
+  .caption-row { flex-direction: column; gap: 4px; }
+  .team-photo-caption { padding: 14px 16px; }
+}
+
+@media (max-width: 1024px) {
+  .principal-grid   { grid-template-columns: 1fr; gap: 40px; }
+  .principal-photo-wrap { position: static; max-width: 320px; }
+}

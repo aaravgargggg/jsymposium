@@ -219,13 +219,31 @@ html, body{
     grid-template-columns: 1fr;
     gap: 50px;
     text-align: center;
+    justify-items: center; /* centers grid children */
+  }
+
+  .brochure-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centers everything inside */
   }
 
   .brochure-desc {
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto 28px;
+    text-align: center;
   }
-} 
+
+  .brochure-visual {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .brochure-mock {
+    width: 100%;
+    max-width: 420px; /* prevents overflow on small screens */
+  }
+}
 
 #page {
   opacity: 0;
@@ -510,6 +528,7 @@ html, body{
   color: var(--silver-mist);
   margin-top: 48px;
 }
+
 
 /* ── Stats Section ── */
 .stats-section { background: var(--deep-void); }

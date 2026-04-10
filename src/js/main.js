@@ -21,16 +21,14 @@ window.scrollTo(0, 0)
 // SMOOTH SCROLL — Lenis
 // ════════════════════════════════════════
 const lenis = new Lenis({
-  duration:    1.4,
-  easing:      (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothTouch: false,
+  duration:        1.4,
+  easing:          (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothTouch:     false,
   touchMultiplier: 2,
 })
 
-// Always start at top
 lenis.scrollTo(0, { immediate: true })
 
-// RAF loop — also drives ScrollTrigger
 function raf(time) {
   lenis.raf(time)
   ScrollTrigger.update()
@@ -38,35 +36,73 @@ function raf(time) {
 }
 requestAnimationFrame(raf)
 
-const section = document.getElementById("heroVideoSection");
-const video = document.getElementById("heroVideo");
-const soundBtn = document.getElementById("soundToggle");
+// ════════════════════════════════════════
+// PAGE LOADER
+// Hides loader, THEN initialises reveal
+// so IntersectionObserver isn't racing
+// against body.loaded's CSS shortcuts
+// ════════════════════════════════════════
+const loader = document.getElementById('page-loader')
 
-// Scroll-based play/pause (SAFE)
+function bootPage() {
+  // 1. Force-reset any lingering loaded state
+  document.body.classList.remove('loaded')
+  void document.body.offsetHeight            // trigger reflow
+
+  // 2. Mark page as loaded (enables CSS transitions)
+  document.body.classList.add('loaded')
+
+  // 3. Hide loader overlay
+  setTimeout(() => {
+    if (loader) loader.classList.add('hidden')
+
+    // 4. NOW safe to wire up scroll-based reveals —
+    //    elements are still invisible (opacity:0 via .reveal)
+    //    and the observer will animate them as they enter view.
+    initReveal()
+    initCounters()
+
+  }, 200)
+
+  // 5. Remove loader node from DOM entirely
+  setTimeout(() => {
+    if (loader) loader.remove()
+  }, 1000)
+}
+
+window.addEventListener('load', () => {
+  // Small hold so the loader ring is always seen briefly
+  setTimeout(bootPage, 600)
+})
+
+// ════════════════════════════════════════
+// VIDEO SECTION
+// ════════════════════════════════════════
+const section = document.getElementById('heroVideoSection')
+const video   = document.getElementById('heroVideo')
+const soundBtn = document.getElementById('soundToggle')
+
 if (section && video) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        video.play().catch(() => {});
-        section.classList.add("active");
+        video.play().catch(() => {})
+        section.classList.add('active')
       } else {
-        video.pause();
-        section.classList.remove("active");
+        video.pause()
+        section.classList.remove('active')
       }
-    });
-  }, {
-    threshold: 0.6
-  });
+    })
+  }, { threshold: 0.6 })
 
-  observer.observe(section);
+  observer.observe(section)
 }
 
-// Enable sound on user click
 if (soundBtn && video) {
-  soundBtn.addEventListener("click", () => {
-    video.muted = false;
-    soundBtn.style.display = "none";
-  });
+  soundBtn.addEventListener('click', () => {
+    video.muted = false
+    soundBtn.style.display = 'none'
+  })
 }
 
 // ════════════════════════════════════════
@@ -86,7 +122,6 @@ hamburger?.addEventListener('click', () => {
   document.body.style.overflow = isOpen ? 'hidden' : ''
 })
 
-// Close mobile menu on link click
 document.querySelectorAll('.mobile-nav-links a').forEach((link) => {
   link.addEventListener('click', () => {
     hamburger?.classList.remove('open')
@@ -106,8 +141,8 @@ document.querySelectorAll('#navbar .nav-links a, .mobile-nav-links a').forEach((
 
 // ════════════════════════════════════════
 // SCROLL REVEAL — IntersectionObserver
-// Elements with .reveal class animate in
-// when they enter the viewport
+// Called only AFTER the loader hides so
+// the observer has clean, invisible targets
 // ════════════════════════════════════════
 function initReveal() {
   const observer = new IntersectionObserver(
@@ -121,14 +156,13 @@ function initReveal() {
     },
     { threshold: 0.07, rootMargin: '0px 0px -40px 0px' }
   )
+
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
 }
 
-window.addEventListener('load', initReveal)
-
 // ════════════════════════════════════════
 // STAT COUNTERS — animate numbers up
-// Triggered once when element enters view
+// Also called from bootPage after loader
 // ════════════════════════════════════════
 function initCounters() {
   const observer = new IntersectionObserver(
@@ -157,11 +191,9 @@ function initCounters() {
 
   document.querySelectorAll('.stat-number[data-target]').forEach((el) => observer.observe(el))
 }
-initCounters()
 
 // ════════════════════════════════════════
 // MAGNETIC BUTTONS
-// Subtle pull toward cursor on hover
 // ════════════════════════════════════════
 function initMagnetic() {
   document.querySelectorAll('.magnetic').forEach((el) => {
@@ -215,17 +247,15 @@ function initDragCarousel() {
     carousel.scrollLeft = scrollLeft - walk
   })
 
-  // Touch scroll — native, just prevent vertical scroll bleed
   carousel.addEventListener('touchstart', () => {}, { passive: true })
 }
 initDragCarousel()
 
 // ════════════════════════════════════════
 // PARALLAX — hero on scroll
-// Globe drifts upward, content fades
 // ════════════════════════════════════════
 function initParallax() {
-  const globe = document.getElementById('globe-container')
+  const globe       = document.getElementById('globe-container')
   const heroContent = document.querySelector('.hero-content')
 
   if (globe) {
@@ -259,10 +289,8 @@ initParallax()
 
 // ════════════════════════════════════════
 // HERO ENTRANCE — staggered reveal
-// Tight GSAP timeline on page load
 // ════════════════════════════════════════
 function initHeroEntrance() {
-  // Only run on the home page (hero exists)
   if (!document.querySelector('.hero-heading')) return
 
   const tl = gsap.timeline({ delay: 0.25 })
@@ -275,7 +303,6 @@ function initHeroEntrance() {
     .from('.hero-venue',      { opacity: 0, y: 10, duration: 0.4,  ease: 'power3.out' }, '-=0.30')
     .from('.hero-actions',    { opacity: 0, y: 14, duration: 0.45, ease: 'power3.out' }, '-=0.25')
     .from('.hero-countdown',  { opacity: 0, y: 20, duration: 0.5,  ease: 'power3.out' }, '-=0.20')
-    // Scroll indicator fades in last
     .to('.scroll-indicator',  { opacity: 0.6, duration: 0.6, ease: 'power2.out' }, '+=0.3')
 }
 initHeroEntrance()
@@ -300,20 +327,14 @@ if (scrollIndicator) {
 
 // ════════════════════════════════════════
 // PAGE TRANSITIONS — wipe overlay
-// All internal links trigger a black
-// wipe before navigation
 // ════════════════════════════════════════
 function initPageTransitions() {
-  // Reveal page on load (wipe out)
   const overlay = document.querySelector('.page-transition-overlay')
-  if (overlay) {
-    overlay.classList.remove('active')
-  }
+  if (overlay) overlay.classList.remove('active')
 
   document.querySelectorAll('a[href]').forEach((link) => {
     const href = link.getAttribute('href')
 
-    // Skip external, anchors, mailto, tel
     if (!href
       || href.startsWith('#')
       || href.startsWith('mailto')
@@ -333,19 +354,14 @@ function initPageTransitions() {
       }
 
       el.classList.add('active')
-
-      setTimeout(() => {
-        window.location.href = href
-      }, 400)
+      setTimeout(() => { window.location.href = href }, 400)
     })
   })
 }
 initPageTransitions()
 
 // ════════════════════════════════════════
-// COMMITTEE CARD BODY — reveal on hover
-// (small enhancement; entirely CSS driven
-//  but JS can add class for more control)
+// COMMITTEE CARDS — hover class
 // ════════════════════════════════════════
 document.querySelectorAll('.committee-card').forEach((card) => {
   card.addEventListener('mouseenter', () => card.classList.add('hovered'))
@@ -354,25 +370,21 @@ document.querySelectorAll('.committee-card').forEach((card) => {
 
 // ════════════════════════════════════════
 // REGISTER BUTTON — smart redirect
-// If user is already logged in (Supabase
-// session in localStorage), redirect to
-// dashboard instead of register page.
 // ════════════════════════════════════════
-;(function() {
+;(function () {
   const btn = document.getElementById('nav-register-btn')
   if (!btn) return
 
-  // Check for Supabase session (stored as sb-<projectRef>-auth-token)
   const SUPABASE_URL = 'https://tkvrukemedlxjxrlzvhe.supabase.co'
-  const projectRef = SUPABASE_URL.split('//')[1].split('.')[0]
-  const sessionKey = `sb-${projectRef}-auth-token`
+  const projectRef   = SUPABASE_URL.split('//')[1].split('.')[0]
+  const sessionKey   = `sb-${projectRef}-auth-token`
 
   try {
     const raw = localStorage.getItem(sessionKey)
     if (raw) {
       const session = JSON.parse(raw)
       if (session && session.access_token) {
-        btn.href = 'dashboard.html'
+        btn.href        = 'dashboard.html'
         btn.textContent = 'My Dashboard'
       }
     }

@@ -19,6 +19,9 @@
   <link rel="stylesheet" href="src/css/components.css" />
   <link rel="stylesheet" href="src/css/about.css" />
 
+
+  <link rel="canonical" href="https://www.jaipuriasymposium.com/about-symposium" />
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,6 +71,14 @@
   <style>#navbar .hide-on-home { display: none; } #mobile-menu .hide-on-home { display: none; }</style>
 </head>
 <body>
+
+  <div id="page-loader" class="active">
+    <div class="loader-inner">
+      <img src="src/assets/images/logo.png" class="loader-logo" />
+      <div class="loader-ring"></div>
+    </div>
+  </div>
+
 
   <div id="cur-dot"  aria-hidden="true"></div>
   <div id="cur-ring" aria-hidden="true"></div>
@@ -140,7 +151,7 @@
   <main>
 
     <!-- ── OVERVIEW ──────────────────────────────────────────────────────── -->
-    <section class="section" style="background:var(--deep-void);">
+    <section class="section" style="background:var(--midnight-navy);">
       <div class="container">
         <div class="about-intro-grid">
           <div class="reveal">
@@ -149,9 +160,11 @@
             <h2 style="margin-top:20px;">Reason. <em>Reform. Rise.</em></h2>
           </div>
           <div class="reveal d2">
-            <p style="margin-bottom:20px;">The Jaipuria Symposium envisions a space where thought is intentional — where ideas are not just expressed, but examined, challenged, and refined. At its core is the belief that critical thinking is as vital as persuasive speaking, fostering individuals who can engage with complexity, hold opposing perspectives, and respond with clarity under pressure.</p>
-            <p style="margin-bottom:20px;">Beyond competition, it seeks to build thinkers who analyse, question, and adapt in real time — recognising that strong ideas are those that withstand scrutiny. The aim is to shape participants who emerge not just as better speakers, but as sharper, more aware individuals, guided by substance, reflection, and intellectual integrity.</p>
-            <p>This is not just a competition — it is a crucible.</p>
+            <p style="margin-bottom:20px;">The Jaipuria Symposium envisions a space where thought is not immediate, but intentional; where ideas are not simply expressed, but examined, challenged, and refined.</p>
+            <p style="margin-bottom:20px;">At its core lies the belief that the ability to think critically is as important as the ability to speak persuasively. Through a structure that demands adaptability, depth, and precision, the Symposium seeks to cultivate individuals who are comfortable engaging with complexity, who can hold opposing ideas, navigate uncertainty, and respond with clarity under pressure.</p>
+            <p style="margin-bottom:20px;">It looks towards building a generation that does not rely on rehearsed arguments, but develops the capacity to think in real time, to analyse, to question, and to reconstruct perspectives as situations evolve.</p>
+            <p style="margin-bottom:20px;">Beyond competition, the vision is to nurture thinkers who understand that strong ideas are not those that remain unchanged, but those that withstand scrutiny. Individuals who recognise that influence is not built on volume, but on substance; not on certainty alone, but on the willingness to reconsider.</p>
+            <p>In doing so, the Jaipuria Symposium aims to shape participants who leave not just as better speakers, but as sharper thinkers, equipped to engage with the world with awareness, intention, and intellectual integrity.</p>
           </div>
         </div>
       </div>
@@ -228,10 +241,10 @@
             <div class="gold-line"></div>
             <h2 style="margin-top:20px;">Who Can <em>Compete?</em></h2>
             <div class="eligibility-rows" style="margin-top:36px;">
-              <div class="elig-row"><span class="elig-key">Classes</span><span class="elig-val mono">8 &ndash; 12</span></div>
+              <div class="elig-row"><span class="elig-key">Classes</span><span class="elig-val mono">9 &ndash; 12</span></div>
               <div class="elig-row"><span class="elig-key">Team Size</span><span class="elig-val mono">3 participants per team</span></div>
               <div class="elig-row"><span class="elig-key">Event Dates</span><span class="elig-val mono">7 – 8 August 2026</span></div>
-              <div class="elig-row"><span class="elig-key">Deadline</span><span class="elig-val mono" style="color:var(--chamber-gold);">31 July 2026</span></div>
+              <div class="elig-row"><span class="elig-key">Deadline</span><span class="elig-val mono" style="color:var(--chamber-gold);">9 May 2026</span></div>
             </div>
           </div>
           <div class="reveal d2">
@@ -254,7 +267,7 @@
         <div class="cta-section">
           <p class="label reveal">Limited Seats</p>
           <h2 class="reveal d1">Ready to <em>Rise?</em></h2>
-          <p class="reveal d2">Registration closes 31 July 2026. Secure your school's place before it fills.</p>
+          <p class="reveal d2">Registration closes 9 May 2026. Secure your school's place before it fills.</p>
           <div class="cta-actions reveal d3">
             <a href="register.html" class="btn btn-primary magnetic">
               Register Your School
@@ -276,7 +289,7 @@
     <img src="src/assets/images/logo.png" alt="Jaipuria Symposium 2026" class="nav-logo-img" />
   </a>
   <p>An inter-school debate symposium hosted by Seth M. R. Jaipuria School, Lucknow. Second edition — August 7–8, 2026.</p>
-  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">&ldquo;Reason. Reform. Rise.&rdquo;</p>
+  <p style="margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--chamber-gold);">Reason. Reform. Rise.</p>
   <div class="footer-socials" style="margin-top:20px;">
     <a href="https://www.instagram.com/jaipuriamunanddebate/" aria-label="Instagram">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -325,8 +338,8 @@
     </div>
   </footer>
 
-  <script type="module" src="src/js/cursor.js"></script>
-  <script type="module" src="src/js/main.js"></script>
+  <script type="module" src="src/js/cursor.js" defer></script>
+  <script type="module" src="src/js/main.js" defer></script>
   <script>
     (function () {
       var navbar = document.getElementById('navbar');
